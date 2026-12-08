@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+# La variable se pasa en el build solo para generar la BD; en producción real
+# no debería quedar guardada en la imagen, se inyectaría en runtime.
+ARG ADMIN_PASSWORD
+ARG USER_PASSWORD
+ENV ADMIN_PASSWORD=${ADMIN_PASSWORD}
+ENV USER_PASSWORD=${USER_PASSWORD}
+RUN python create_db_secure.py
+EXPOSE 5000
+CMD ["python", "secure_flask_app.py"]

@@ -1,0 +1,4 @@
+example.db
+__pycache__/
+*.pyc
+*_ORIGINAL.py

