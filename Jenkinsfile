@@ -55,12 +55,13 @@ pipeline {
 
         stage('DAST - ZAP baseline') {
             steps {
-                sh "chmod -R 777 ."
                 sh """
+                    HOST_WORKSPACE=/var/lib/docker/volumes/jenkins_home/_data/workspace/\$(basename \$(pwd))
+                    chmod -R 777 .
                     docker run --rm \
-                    -v \$(pwd):/zap/wrk:rw \
-                    ghcr.io/zaproxy/zaproxy:stable \
-                    zap-baseline.py -t http://host.docker.internal:5002 -r zap_pipeline.html || true
+                        -v \${HOST_WORKSPACE}:/zap/wrk:rw \
+                        ghcr.io/zaproxy/zaproxy:stable \
+                        zap-baseline.py -t http://host.docker.internal:5002 -r zap_pipeline.html || true
                 """
             }
         }
