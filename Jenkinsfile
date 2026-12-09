@@ -55,12 +55,12 @@ pipeline {
 
         stage('DAST - ZAP baseline') {
             steps {
+                sh "chmod -R 777 ."
                 sh """
                     docker run --rm \
-                        --user \$(id -u):\$(id -g) \
-                        -v \$(pwd):/zap/wrk:rw \
-                        ghcr.io/zaproxy/zaproxy:stable \
-                        zap-baseline.py -t http://host.docker.internal:5002 -r zap_pipeline.html || true
+                    -v \$(pwd):/zap/wrk:rw \
+                    ghcr.io/zaproxy/zaproxy:stable \
+                    zap-baseline.py -t http://host.docker.internal:5002 -r zap_pipeline.html || true
                 """
             }
         }
